@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinic Registration - Brainware Healthcare Service</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="logo">
+                    <span class="logo-icon">❤️</span>
+                    <span class="logo-text">Brainware Healthcare</span>
+                </div>
+                
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="index.html#features" class="nav-link">Features</a>
+                    <a href="index.html#about" class="nav-link">About</a>
+                    <a href="index.html#contact" class="nav-link">Contact</a>
+                </div>
+                
+                <div class="auth-buttons">
+                    <a href="login.html" class="btn btn-outline">Login</a>
+                    <a href="register-clinic.html" class="btn btn-primary active">Register</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Registration Form -->
+    <section class="auth-section">
+        <div class="container">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <h2 class="auth-title">Clinic Registration</h2>
+                    <p class="auth-subtitle">Join our platform to connect with patients and grow your practice.</p>
+                    
+                    <form class="auth-form" id="clinicRegisterForm">
+                        <div class="form-group">
+                            <label for="clinicName">Clinic Name</label>
+                            <input type="text" id="clinicName" name="clinicName" placeholder="e.g., City Medical Center" required>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contactPerson">Contact Person</label>
+                                <input type="text" id="contactPerson" name="contactPerson" placeholder="Dr. John Smith" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="designation">Designation</label>
+                                <input type="text" id="designation" name="designation" placeholder="Medical Director" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" placeholder="info@clinic.com" required>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" name="phone" placeholder="+1-555-0123" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="licenseNumber">License Number</label>
+                                <input type="text" id="licenseNumber" name="licenseNumber" placeholder="Medical License #" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="address">Clinic Address</label>
+                            <textarea id="address" name="address" placeholder="Full clinic address" rows="3" required></textarea>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="city">City</label>
+                                <input type="text" id="city" name="city" placeholder="New York" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="state">State</label>
+                                <input type="text" id="state" name="state" placeholder="NY" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="specialties">Medical Specialties</label>
+                            <input type="text" id="specialties" name="specialties" placeholder="e.g., Cardiology, Neurology, General Medicine" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subscriptionPlan">Subscription Plan</label>
+                            <div class="subscription-options">
+                                <label class="radio-label">
+                                    <input type="radio" name="subscriptionPlan" value="monthly" required>
+                                    <span class="radio-custom"></span>
+                                    <div class="plan-details">
+                                        <strong>Monthly Plan - $99/month</strong>
+                                        <p>Perfect for small clinics getting started</p>
+                                    </div>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="subscriptionPlan" value="quarterly" required>
+                                    <span class="radio-custom"></span>
+                                    <div class="plan-details">
+                                        <strong>Quarterly Plan - $279/quarter</strong>
+                                        <p>Save 6% with quarterly billing</p>
+                                    </div>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="subscriptionPlan" value="yearly" required>
+                                    <span class="radio-custom"></span>
+                                    <div class="plan-details">
+                                        <strong>Yearly Plan - $999/year</strong>
+                                        <p>Best value - Save 17% with annual billing</p>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="username">Username</label>
+                                <input type="text" id="username" name="username" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="password">Password</label>
+                                <input type="password" id="password" name="password" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="confirmPassword">Confirm Password</label>
+                            <input type="password" id="confirmPassword" name="confirmPassword" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="terms" required>
+                                <span class="checkbox-custom"></span>
+                                I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+                            </label>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="marketing">
+                                <span class="checkbox-custom"></span>
+                                I would like to receive marketing communications and updates
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-full">Create Clinic Account</button>
+                    </form>
+                    
+                    <div class="auth-links">
+                        <p>Already have an account? <a href="login.html">Login here</a></p>
+                        <p>Are you a patient? <a href="register-user.html">Register as Patient</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

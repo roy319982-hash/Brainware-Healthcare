@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinic Portal - Brainware Healthcare Service</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">🏥</span>
+                Brainware Healthcare
+            </a>
+            <div class="nav-links">
+                <a href="#dashboard" class="nav-link active">Dashboard</a>
+                <a href="#doctors" class="nav-link">Doctors</a>
+                <a href="#bookings" class="nav-link">Bookings</a>
+                <a href="#subscription" class="nav-link">Subscription</a>
+            </div>
+            <div class="auth-buttons">
+                <span class="clinic-welcome">City Medical Center</span>
+                <a href="login.html" class="btn btn-outline">Logout</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Clinic Dashboard -->
+    <main class="clinic-main">
+        <div class="container">
+            <!-- Dashboard Overview -->
+            <section id="dashboard" class="clinic-section active">
+                <div class="clinic-header">
+                    <h1>Clinic Dashboard</h1>
+                    <p>Manage your practice and patient appointments</p>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">👨‍⚕️</div>
+                        <div class="stat-content">
+                            <h3>Total Doctors</h3>
+                            <p class="stat-number" id="totalDoctors">12</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📅</div>
+                        <div class="stat-content">
+                            <h3>Today's Appointments</h3>
+                            <p class="stat-number" id="todayAppointments">8</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⏰</div>
+                        <div class="stat-content">
+                            <h3>Pending Bookings</h3>
+                            <p class="stat-number" id="pendingBookings">5</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-content">
+                            <h3>Monthly Revenue</h3>
+                            <p class="stat-number">$12,450</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Doctors Management -->
+            <section id="doctors" class="clinic-section">
+                <div class="clinic-header">
+                    <h1>Doctor Management</h1>
+                    <button class="btn btn-primary" onclick="showAddDoctorModal()">Add New Doctor</button>
+                </div>
+
+                <!-- Doctors Grid -->
+                <div class="doctors-grid" id="doctorsGrid">
+                    <div class="doctor-card">
+                        <div class="doctor-header">
+                            <h3>Dr. Sarah Johnson</h3>
+                            <div class="doctor-actions">
+                                <button class="btn btn-outline btn-small" onclick="editDoctor(1)">Edit</button>
+                                <button class="btn btn-danger btn-small" onclick="deleteDoctor(1)">Remove</button>
+                            </div>
+                        </div>
+                        <div class="doctor-details">
+                            <p><strong>Specialty:</strong> Cardiologist</p>
+                            <p><strong>Qualification:</strong> MD, FACC</p>
+                            <p><strong>Experience:</strong> 15+ years</p>
+                            <p><strong>Description:</strong> Specialized in heart conditions and cardiovascular surgery</p>
+                        </div>
+                        <div class="doctor-stats">
+                            <span class="stat-badge">24 Appointments This Month</span>
+                        </div>
+                    </div>
+
+                    <div class="doctor-card">
+                        <div class="doctor-header">
+                            <h3>Dr. Michael Chen</h3>
+                            <div class="doctor-actions">
+                                <button class="btn btn-outline btn-small" onclick="editDoctor(2)">Edit</button>
+                                <button class="btn btn-danger btn-small" onclick="deleteDoctor(2)">Remove</button>
+                            </div>
+                        </div>
+                        <div class="doctor-details">
+                            <p><strong>Specialty:</strong> Neurologist</p>
+                            <p><strong>Qualification:</strong> MD, PhD</p>
+                            <p><strong>Experience:</strong> 12+ years</p>
+                            <p><strong>Description:</strong> Expert in neurological disorders and brain health</p>
+                        </div>
+                        <div class="doctor-stats">
+                            <span class="stat-badge">18 Appointments This Month</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bookings Management -->
+            <section id="bookings" class="clinic-section">
+                <div class="clinic-header">
+                    <h1>Patient Bookings</h1>
+                    <div class="booking-filters">
+                        <select class="filter-select" id="bookingFilter">
+                            <option value="all">All Bookings</option>
+                            <option value="pending">Pending</option>
+                            <option value="confirmed">Confirmed</option>
+                            <option value="completed">Completed</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Bookings Table -->
+                <div class="bookings-container">
+                    <div class="booking-card pending">
+                        <div class="booking-header">
+                            <h3>John Smith</h3>
+                            <span class="booking-status status-pending">Pending</span>
+                        </div>
+                        <div class="booking-details">
+                            <p><strong>Doctor:</strong> Dr. Sarah Johnson</p>
+                            <p><strong>Date:</strong> March 15, 2024</p>
+                            <p><strong>Time:</strong> 10:00 AM</p>
+                            <p><strong>Reason:</strong> Chest pain consultation</p>
+                            <p><strong>Contact:</strong> +1-555-0789</p>
+                        </div>
+                        <div class="booking-actions">
+                            <button class="btn btn-primary btn-small" onclick="confirmBooking(1)">Confirm</button>
+                            <button class="btn btn-danger btn-small" onclick="cancelBooking(1)">Cancel</button>
+                        </div>
+                    </div>
+
+                    <div class="booking-card confirmed">
+                        <div class="booking-header">
+                            <h3>Mary Johnson</h3>
+                            <span class="booking-status status-confirmed">Confirmed</span>
+                        </div>
+                        <div class="booking-details">
+                            <p><strong>Doctor:</strong> Dr. Michael Chen</p>
+                            <p><strong>Date:</strong> March 16, 2024</p>
+                            <p><strong>Time:</strong> 2:00 PM</p>
+                            <p><strong>Reason:</strong> Headache and dizziness</p>
+                            <p><strong>Contact:</strong> +1-555-0456</p>
+                        </div>
+                        <div class="booking-actions">
+                            <button class="btn btn-outline btn-small" onclick="rescheduleBooking(2)">Reschedule</button>
+                            <button class="btn btn-primary btn-small" onclick="completeBooking(2)">Mark Complete</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Subscription Management -->
+            <section id="subscription" class="clinic-section">
+                <div class="clinic-header">
+                    <h1>Subscription Management</h1>
+                </div>
+
+                <div class="subscription-container">
+                    <div class="subscription-card current">
+                        <div class="subscription-header">
+                            <h3>Current Plan</h3>
+                            <span class="plan-badge yearly">Yearly Plan</span>
+                        </div>
+                        <div class="subscription-details">
+                            <p><strong>Plan:</strong> Professional Yearly</p>
+                            <p><strong>Price:</strong> $999/year</p>
+                            <p><strong>Next Billing:</strong> December 15, 2024</p>
+                            <p><strong>Status:</strong> <span class="status-active">Active</span></p>
+                        </div>
+                        <div class="subscription-features">
+                            <h4>Plan Features:</h4>
+                            <ul>
+                                <li>✅ Unlimited doctor profiles</li>
+                                <li>✅ Advanced booking management</li>
+                                <li>✅ Analytics and reporting</li>
+                                <li>✅ Priority customer support</li>
+                                <li>✅ Custom clinic branding</li>
+                            </ul>
+                        </div>
+                        <div class="subscription-actions">
+                            <button class="btn btn-outline">Change Plan</button>
+                            <button class="btn btn-primary">Renew Early</button>
+                        </div>
+                    </div>
+
+                    <div class="billing-history">
+                        <h3>Billing History</h3>
+                        <div class="billing-item">
+                            <div class="billing-details">
+                                <p><strong>Professional Yearly</strong></p>
+                                <span class="billing-date">Dec 15, 2023</span>
+                            </div>
+                            <div class="billing-amount">$999.00</div>
+                            <div class="billing-status">
+                                <span class="status-paid">Paid</span>
+                            </div>
+                        </div>
+                        <div class="billing-item">
+                            <div class="billing-details">
+                                <p><strong>Professional Monthly</strong></p>
+                                <span class="billing-date">Nov 15, 2023</span>
+                            </div>
+                            <div class="billing-amount">$99.00</div>
+                            <div class="billing-status">
+                                <span class="status-paid">Paid</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Add Doctor Modal -->
+    <div id="addDoctorModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Doctor</h2>
+                <span class="close" onclick="closeModal('addDoctorModal')">&times;</span>
+            </div>
+            <form class="modal-form" id="addDoctorForm">
+                <div class="form-group">
+                    <label>Doctor Name</label>
+                    <input type="text" placeholder="Dr. John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label>Specialty</label>
+                    <input type="text" placeholder="e.g., Cardiologist, Neurologist" required>
+                </div>
+                <div class="form-group">
+                    <label>Qualification</label>
+                    <input type="text" placeholder="e.g., MD, MBBS, PhD" required>
+                </div>
+                <div class="form-group">
+                    <label>Experience</label>
+                    <input type="text" placeholder="e.g., 10+ years" required>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea placeholder="Brief description of expertise and specialization" rows="4" required></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeModal('addDoctorModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Doctor</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

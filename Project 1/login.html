@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Brainware Healthcare Service</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="logo">
+                    <span class="logo-icon">❤️</span>
+                    <span class="logo-text">Brainware Healthcare</span>
+                </div>
+                
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="index.html#features" class="nav-link">Features</a>
+                    <a href="index.html#about" class="nav-link">About</a>
+                    <a href="index.html#contact" class="nav-link">Contact</a>
+                </div>
+                
+                <div class="auth-buttons">
+                    <a href="login.html" class="btn btn-outline active">Login</a>
+                    <a href="register-user.html" class="btn btn-primary">Register</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Login Form -->
+    <section class="auth-section">
+        <div class="container">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <h2 class="auth-title">Login to Your Account</h2>
+                    <p class="auth-subtitle">Welcome back! Please select your role and enter your credentials.</p>
+                    
+                    <form class="auth-form" id="loginForm">
+                        <div class="form-group">
+                            <label>Select Your Role</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="role" value="user" checked>
+                                    <span class="radio-custom"></span>
+                                    Patient
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="role" value="clinic">
+                                    <span class="radio-custom"></span>
+                                    Clinic
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="role" value="admin">
+                                    <span class="radio-custom"></span>
+                                    Admin
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="username">Username or Email</label>
+                            <input type="text" id="username" name="username" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" name="password" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="remember">
+                                <span class="checkbox-custom"></span>
+                                Remember me
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-full">Login</button>
+                    </form>
+                    
+                    <div class="auth-links">
+                        <p>Don't have an account? 
+                            <a href="register-user.html">Register as Patient</a> or 
+                            <a href="register-clinic.html">Register as Clinic</a>
+                        </p>
+                        <a href="#" class="forgot-password">Forgot your password?</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

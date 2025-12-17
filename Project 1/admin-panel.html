@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Brainware Healthcare Service</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">🏥</span>
+                Brainware Healthcare
+            </a>
+            <div class="nav-links">
+                <a href="#dashboard" class="nav-link active">Dashboard</a>
+                <a href="#users" class="nav-link">Users</a>
+                <a href="#clinics" class="nav-link">Clinics</a>
+                <a href="#settings" class="nav-link">Settings</a>
+            </div>
+            <div class="auth-buttons">
+                <span class="admin-welcome">Welcome, Admin</span>
+                <a href="login.html" class="btn btn-outline">Logout</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Admin Dashboard -->
+    <main class="admin-main">
+        <div class="container">
+            <!-- Dashboard Overview -->
+            <section id="dashboard" class="admin-section active">
+                <div class="admin-header">
+                    <h1>Admin Dashboard</h1>
+                    <p>Manage your healthcare platform</p>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-content">
+                            <h3>Total Users</h3>
+                            <p class="stat-number" id="totalUsers">1,247</p>
+                            <span class="stat-change positive">+12% this month</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🏥</div>
+                        <div class="stat-content">
+                            <h3>Active Clinics</h3>
+                            <p class="stat-number" id="totalClinics">89</p>
+                            <span class="stat-change positive">+5% this month</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📅</div>
+                        <div class="stat-content">
+                            <h3>Appointments</h3>
+                            <p class="stat-number" id="totalAppointments">3,456</p>
+                            <span class="stat-change positive">+18% this month</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-content">
+                            <h3>Revenue</h3>
+                            <p class="stat-number">$45,678</p>
+                            <span class="stat-change positive">+23% this month</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="admin-card">
+                    <h2>Recent Activity</h2>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-icon">👤</div>
+                            <div class="activity-content">
+                                <p><strong>New user registered:</strong> John Smith</p>
+                                <span class="activity-time">2 minutes ago</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">🏥</div>
+                            <div class="activity-content">
+                                <p><strong>Clinic subscription renewed:</strong> City Medical Center</p>
+                                <span class="activity-time">15 minutes ago</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">📅</div>
+                            <div class="activity-content">
+                                <p><strong>Appointment booked:</strong> Dr. Sarah Johnson</p>
+                                <span class="activity-time">1 hour ago</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Users Management -->
+            <section id="users" class="admin-section">
+                <div class="admin-header">
+                    <h1>User Management</h1>
+                    <button class="btn btn-primary" onclick="showAddUserModal()">Add New User</button>
+                </div>
+
+                <!-- Search and Filter -->
+                <div class="admin-controls">
+                    <input type="text" placeholder="Search users..." class="search-input" id="userSearch">
+                    <select class="filter-select" id="userFilter">
+                        <option value="all">All Users</option>
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                    </select>
+                </div>
+
+                <!-- Users Table -->
+                <div class="admin-card">
+                    <div class="table-container">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Location</th>
+                                    <th>Status</th>
+                                    <th>Joined</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTableBody">
+                                <tr>
+                                    <td>John Smith</td>
+                                    <td>john.smith@email.com</td>
+                                    <td>New York</td>
+                                    <td><span class="status-badge active">Active</span></td>
+                                    <td>2024-01-15</td>
+                                    <td>
+                                        <button class="btn-small btn-outline" onclick="editUser(1)">Edit</button>
+                                        <button class="btn-small btn-danger" onclick="deleteUser(1)">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Sarah Johnson</td>
+                                    <td>sarah.j@email.com</td>
+                                    <td>Los Angeles</td>
+                                    <td><span class="status-badge active">Active</span></td>
+                                    <td>2024-01-10</td>
+                                    <td>
+                                        <button class="btn-small btn-outline" onclick="editUser(2)">Edit</button>
+                                        <button class="btn-small btn-danger" onclick="deleteUser(2)">Delete</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Clinics Management -->
+            <section id="clinics" class="admin-section">
+                <div class="admin-header">
+                    <h1>Clinic Management</h1>
+                    <button class="btn btn-primary" onclick="showAddClinicModal()">Add New Clinic</button>
+                </div>
+
+                <!-- Search and Filter -->
+                <div class="admin-controls">
+                    <input type="text" placeholder="Search clinics..." class="search-input" id="clinicSearch">
+                    <select class="filter-select" id="clinicFilter">
+                        <option value="all">All Clinics</option>
+                        <option value="monthly">Monthly</option>
+                        <option value="quarterly">Quarterly</option>
+                        <option value="yearly">Yearly</option>
+                    </select>
+                </div>
+
+                <!-- Clinics Table -->
+                <div class="admin-card">
+                    <div class="table-container">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Clinic Name</th>
+                                    <th>Contact</th>
+                                    <th>Location</th>
+                                    <th>Subscription</th>
+                                    <th>Doctors</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="clinicsTableBody">
+                                <tr>
+                                    <td>City Medical Center</td>
+                                    <td>+1-555-0123</td>
+                                    <td>New York</td>
+                                    <td><span class="subscription-badge yearly">Yearly</span></td>
+                                    <td>12</td>
+                                    <td><span class="status-badge active">Active</span></td>
+                                    <td>
+                                        <button class="btn-small btn-outline" onclick="editClinic(1)">Edit</button>
+                                        <button class="btn-small btn-danger" onclick="deleteClinic(1)">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Downtown Health Clinic</td>
+                                    <td>+1-555-0456</td>
+                                    <td>Los Angeles</td>
+                                    <td><span class="subscription-badge monthly">Monthly</span></td>
+                                    <td>8</td>
+                                    <td><span class="status-badge active">Active</span></td>
+                                    <td>
+                                        <button class="btn-small btn-outline" onclick="editClinic(2)">Edit</button>
+                                        <button class="btn-small btn-danger" onclick="deleteClinic(2)">Delete</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings -->
+            <section id="settings" class="admin-section">
+                <div class="admin-header">
+                    <h1>System Settings</h1>
+                    <p>Configure platform settings</p>
+                </div>
+
+                <div class="settings-grid">
+                    <div class="admin-card">
+                        <h3>Platform Settings</h3>
+                        <div class="form-group">
+                            <label>Platform Name</label>
+                            <input type="text" value="Brainware Healthcare Service">
+                        </div>
+                        <div class="form-group">
+                            <label>Support Email</label>
+                            <input type="email" value="support@brainware.com">
+                        </div>
+                        <button class="btn btn-primary">Save Changes</button>
+                    </div>
+
+                    <div class="admin-card">
+                        <h3>Subscription Plans</h3>
+                        <div class="plan-item">
+                            <span>Monthly Plan</span>
+                            <input type="number" value="99" class="plan-price">
+                        </div>
+                        <div class="plan-item">
+                            <span>Quarterly Plan</span>
+                            <input type="number" value="279" class="plan-price">
+                        </div>
+                        <div class="plan-item">
+                            <span>Yearly Plan</span>
+                            <input type="number" value="999" class="plan-price">
+                        </div>
+                        <button class="btn btn-primary">Update Pricing</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Add User Modal -->
+    <div id="addUserModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New User</h2>
+                <span class="close" onclick="closeModal('addUserModal')">&times;</span>
+            </div>
+            <form class="modal-form">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" required>
+                </div>
+                <div class="form-group">
+                    <label>Location</label>
+                    <input type="text" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone</label>
+                    <input type="tel" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeModal('addUserModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add User</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Clinic Modal -->
+    <div id="addClinicModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Clinic</h2>
+                <span class="close" onclick="closeModal('addClinicModal')">&times;</span>
+            </div>
+            <form class="modal-form">
+                <div class="form-group">
+                    <label>Clinic Name</label>
+                    <input type="text" required>
+                </div>
+                <div class="form-group">
+                    <label>Contact Number</label>
+                    <input type="tel" required>
+                </div>
+                <div class="form-group">
+                    <label>Location</label>
+                    <input type="text" required>
+                </div>
+                <div class="form-group">
+                    <label>Subscription Plan</label>
+                    <select required>
+                        <option value="">Select Plan</option>
+                        <option value="monthly">Monthly - $99</option>
+                        <option value="quarterly">Quarterly - $279</option>
+                        <option value="yearly">Yearly - $999</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeModal('addClinicModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Clinic</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
